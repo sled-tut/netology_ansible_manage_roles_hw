@@ -33,3 +33,9 @@ IP-адреса целевых хостов заданы в файле ```invent
 
 ## Запуск
 Для запуска playbook выполняется команда ```ansible-playbook -i inventory/prod.yml site.yml```. 
+
+## Теги
+* nginx
+* lighthouse
+* clickhouse
+* vector
