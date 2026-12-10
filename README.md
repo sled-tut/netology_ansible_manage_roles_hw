@@ -21,8 +21,11 @@ Playbook разворачивает на хостах следующие при�
 
 Подтверждение того, что ПО установлено на все хосты:
 ![Clickhouse](https://github.com/sled-tut/netology_ansible_manage_roles_hw/blob/main/images/task_5.png)
+*Clickhouse*
 ![Vector](https://github.com/sled-tut/netology_ansible_manage_roles_hw/blob/main/images/task_7.png)
+*Vector*
 ![Lighthouse](https://github.com/sled-tut/netology_ansible_manage_roles_hw/blob/main/images/task_6.png)
+*Lighthouse*
 
 ## Параметры
 IP-адреса целевых хостов заданы в файле ```inventory/prod.yml```. Версии установочных пакетов, пути установки и другие параметры заданы либо в файле ```group_vars/<software_name>.yml``` данного плейбука, либо в директории ```vars``` в отдельно взятых ролях.
