@@ -1,0 +1,31 @@
+---
+- name: Create Lighthouse directory
+  become: true
+  ansible.builtin.file:
+    path: /var/www/lighthouse
+    state: directory
+    recurse: yes
+    mode: '0755'
+    owner: nginx
+    group: nginx
+- name: Add Lighthouse to safe.directory
+  community.general.git_config:
+    name: safe.directory
+    scope: global
+    value: "{{ lighthouse_location_dir }}"
+- name: Lighthouse | Clone from Git
+  become: true
+  ansible.builtin.git:
+    repo: "{{ lighthouse_vcs }}"
+    version: master
+    dest: "{{ lighthouse_location_dir }}"
+    force: true
+  become: true
+  become_user: "nginx"
+- name: Lighthouse | Create lighthouse config
+  become: true
+  ansible.builtin.template:
+    src: templates/lighthouse.conf.j2
+    dest: /etc/nginx/conf.d/default.conf
+    mode: '0644'
+  notify: restart-nginx
